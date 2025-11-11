@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Группа "Кино" - Официальный сайт</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1514525253161-7a46d19cd819?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+        
+        .logo {
+            font-size: 5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 5px rgba(0,0,0,0.7);
+            color: #e53935;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: #e53935;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+        
+        .btn:hover {
+            background-color: #b71c1c;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #e53935;
+        }
+        
+        .about {
+            background-color: #111;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 30px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        }
+        
+        .members {
+            background-color: #0a0a0a;
+        }
+        
+        .members-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .member-card {
+            background-color: #1a1a1a;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        .member-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .member-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .member-info {
+            padding: 20px;
+        }
+        
+        .member-name {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #e53935;
+        }
+        
+        .discography {
+            background-color: #111;
+        }
+        
+        .albums {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        
+        .album {
+            text-align: center;
+        }
+        
+        .album-cover {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+        
+        .album:hover .album-cover {
+            transform: scale(1.05);
+        }
+        
+        .album-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .album-year {
+            color: #888;
+        }
+        
+        .links {
+            background-color: #0a0a0a;
+            text-align: center;
+        }
+        
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .link-card {
+            background-color: #1a1a1a;
+            padding: 30px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .link-card:hover {
+            background-color: #222;
+            transform: translateY(-5px);
+        }
+        
+        .link-card a {
+            color: #e53935;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        footer {
+            background-color: #000;
+            padding: 30px 0;
+            text-align: center;
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 3rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .about-text {
+                padding-right: 0;
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">КИНО</div>
+        <p class="subtitle">Легендарная советская рок-группа, основанная Виктором Цоем</p>
+        <a href="#about" class="btn">Узнать больше</a>
+    </header>
+    
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">О группе</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>«Кино» — одна из самых известных и влиятельных советских рок-групп, основанная в 1981 году в Ленинграде Виктором Цоем, Алексеем Рыбиным и Олегом Валинским.</p>
+                    <p>Группа стала символом перестройки и гласности, а её лидер Виктор Цой — иконой для целого поколения. Музыка «Кино» сочетает в себе элементы рока, пост-панка и новых волн, а тексты песен отличаются глубоким смыслом и социальной направленностью.</p>
+                    <p>За время своего существования группа выпустила 9 студийных альбомов, самые известные из которых — «Ночь», «Группа крови», «Звезда по имени Солнце» и «Чёрный альбом».</p>
+                    <p>15 августа 1990 года Виктор Цой трагически погиб в автокатастрофе, что привело к распаду группы. Однако музыка «Кино» продолжает жить и находить новых поклонников.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" alt="Группа Кино">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="members">
+        <div class="container">
+            <h2 class="section-title">Участники группы</h2>
+            <div class="members-grid">
+                <div class="member-card">
+                    <div class="member-image" style="background-image: url('https://images.unsplash.com/photo-1548217395-6c6095abb49c?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="member-info">
+                        <h3 class="member-name">Виктор Цой</h3>
+                        <p>Вокал, гитара, автор песен (1981-1990)</p>
+                    </div>
+                </div>
+                <div class="member-card">
+                    <div class="member-image" style="background-image: url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="member-info">
+                        <h3 class="member-name">Юрий Каспарян</h3>
+                        <p>Гитара (1983-1990)</p>
+                    </div>
+                </div>
+                <div class="member-card">
+                    <div class="member-image" style="background-image: url('https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="member-info">
+                        <h3 class="member-name">Игорь Тихомиров</h3>
+                        <p>Бас-гитара (1985-1990)</p>
+                    </div>
+                </div>
+                <div class="member-card">
+                    <div class="member-image" style="background-image: url('https://images.unsplash.com/photo-1519345182560-3f2917c472ef?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80');"></div>
+                    <div class="member-info">
+                        <h3 class="member-name">Георгий Гурьянов</h3>
+                        <p>Ударные (1984-1990)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="discography">
+        <div class="container">
+            <h2 class="section-title">Дискография</h2>
+            <div class="albums">
+                <div class="album">
+                    <img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="45" class="album-cover">
+                    <div class="album-title">45</div>
+                    <div class="album-year">1982</div>
+                </div>
+                <div class="album">
+                    <img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="46" class="album-cover">
+                    <div class="album-title">46</div>
+                    <div class="album-year">1983</div>
+                </div>
+                <div class="album">
+                    <img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Начальник Камчатки" class="album-cover">
+                    <div class="album-title">Начальник Камчатки</div>
+                    <div class="album-year">1984</div>
+                </div>
+                <div class="album">
+                    <img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Это не любовь" class="album-cover">
+                    <div class="album-title">Это не любовь</div>
+                    <div class="album-year">1985</div>
+                </div>
+                <div class="album">
+                    <img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Ночь" class="album-cover">
+                    <div class="album-title">Ночь</div>
+                    <div class="album-year">1986</div>
+                </div>
+                <div class="album">
+                    <img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Группа крови" class="album-cover">
+                    <div class="album-title">Группа крови</div>
+                    <div class="album-year">1988</div>
+                </div>
+                <div class="album">
+                    <img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Звезда по имени Солнце" class="album-cover">
+                    <div class="album-title">Звезда по имени Солнце</div>
+                    <div class="album-year">1989</div>
+                </div>
+                <div class="album">
+                    <img src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Чёрный альбом" class="album-cover">
+                    <div class="album-title">Чёрный альбом</div>
+                    <div class="album-year">1990</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="links">
+        <div class="container">
+            <h2 class="section-title">Полезные ссылки</h2>
+            <div class="links-grid">
+                <div class="link-card">
+                    <a href="https://ru.wikipedia.org/wiki/%D0%9A%D0%B8%D0%BD%D0%BE_(%D0%B3%D1%80%D1%83%D0%BF%D0%BF%D0%B0)" target="_blank">Википедия о группе</a>
+                </div>
+                <div class="link-card">
+                    <a href="https://www.youtube.com/channel/UC0C2R5tZ2N3hq1GcJ8lS8Yg" target="_blank">Официальный YouTube-канал</a>
+                </div>
+                <div class="link-card">
+                    <a href="https://vk.com/club16397617" target="_blank">Группа ВКонтакте</a>
+                </div>
+                <div class="link-card">
+                    <a href="https://music.yandex.ru/artist/15870" target="_blank">Слушать на Яндекс.Музыке</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 Сайт о группе "Кино". Все права на музыку принадлежат правообладателям.</p>
+            <p>Сайт создан в ознакомительных целях.</p>
+        </div>
+    </footer>
+</body>
+</html>
